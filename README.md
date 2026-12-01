@@ -50,6 +50,20 @@ simpfun-mc-deploy-skill/
 └── assets/                   # 简幻欢 v4 新建实例分步截图
 ```
 
+## 简幻欢文档与 AI 读取入口
+
+`SKILL.md` 已内置以下文档入口，遇到任何简幻欢平台规则、计费、线路、镜像变量等问题，AI 会自动按索引联网查阅：
+
+| 地址 | 内容 |
+|---|---|
+| `https://legacy.simpdoc.top/llms.txt` | 简幻欢社区维基全站文档索引（AI 优先读取） |
+| `https://legacy.simpdoc.top/llms.mdx/docs/**.md` | 单页 Markdown 文档（按索引精准读取） |
+| `https://legacy.simpdoc.top/llms.mdx/docs/***/llms-full.txt` | 特定目录内容合集 |
+| `https://legacy.simpdoc.top/llms-full.txt` | 全站内容合集 |
+| `https://www.yuque.com/simpfun/sfe/startup` | 简幻欢官方 `start.sh` 启动变量说明 |
+
+---
+
 ## 依赖与前置条件
 
 - `scripts/deploy_sftp.py` 需要 Python 3 与 `paramiko`（`pip install paramiko`）。

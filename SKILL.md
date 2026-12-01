@@ -8,10 +8,25 @@ description: 引导并自动完成 Minecraft 整合包在简幻欢（Simpfun / S
 本技能指导 AI Agent 一步步带领用户完成：**整合包分析 → 简幻欢实例选型与创建 → 获取 SFTP 信息 → 本地瘦身打包并 SFTP 上传 → 自动编写 `start.sh` → 开服与排错**。
 
 > **安全与免责提醒**：
-> - 遇到简幻欢平台规则、实例命名、计费、镜像变量等问题时，先阅读简幻欢社区维基索引 `https://legacy.simpdoc.top/llms.txt`，按需查阅对应页面的 Markdown（`/llms.mdx/docs/**.md`）。引用维基内容时注明来源「简幻欢社区维基」（CC BY-NC-SA 4.0），一切以控制台实际界面为准。
 > - **凭据安全**：在向用户索取 SFTP 账号密码前，必须明确告知风险，提供「本地打包 + 手动 WinSCP 上传」作为备选方案，并在部署完成后提醒用户立即在面板重置 SFTP 密码。
 > - **数据备份**：若目标实例已有旧存档或现有文件，执行覆盖解压或修改 `start.sh` / `server.properties` 前必须先提醒用户备份。
 > - **合规原则**：仅引导用户使用其自行获取的合法整合包服务端，不协助绕过平台计费、访问控制或版权限制。
+
+---
+
+## 简幻欢文档与 AI 联网读取入口（遇到平台问题必读）
+
+遇到任何简幻欢（SFE）平台相关问题（实例命名、CPU 分级、计费/保活、超额硬盘、线路切换、镜像变量、SFTP、备份还原等），**不要凭记忆猜测**，优先按以下入口联网读取文档：
+
+| 入口地址 | 说明 | 使用方式 |
+|---|---|---|
+| `https://legacy.simpdoc.top/llms.txt` | 简幻欢社区维基全站文档索引 | **首选**：先读索引定位相关页面 |
+| `https://legacy.simpdoc.top/llms.mdx/docs/**.md` | 单页 Markdown 文档 | 根据索引按需抓取具体页面 |
+| `https://legacy.simpdoc.top/llms.mdx/docs/***/llms-full.txt` | 特定目录内容合集 | 查阅某一主题目录全部文档 |
+| `https://legacy.simpdoc.top/llms-full.txt` | 全站内容合集 | 体积较大，仅在需要全量检索时使用 |
+| `https://www.yuque.com/simpfun/sfe/startup` | 官方启动变量与 `start.sh` 说明 | 核对镜像内置变量与启动脚本规范 |
+
+> 引用或转述简幻欢社区维基内容时，须注明来源「简幻欢社区维基」（CC BY-NC-SA 4.0），重要操作以简幻欢官方控制台实际界面为准。
 
 ---
 
