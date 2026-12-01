@@ -24,7 +24,9 @@ description: 引导并自动完成 Minecraft 整合包在简幻欢（Simpfun / S
 | `https://legacy.simpdoc.top/llms.mdx/docs/**.md` | 单页 Markdown 文档 | 根据索引按需抓取具体页面 |
 | `https://legacy.simpdoc.top/llms.mdx/docs/***/llms-full.txt` | 特定目录内容合集 | 查阅某一主题目录全部文档 |
 | `https://legacy.simpdoc.top/llms-full.txt` | 全站内容合集 | 体积较大，仅在需要全量检索时使用 |
+| `https://www.yuque.com/simpfun/sfe/main` | 简幻欢官方文档总目录（语雀） | 核对官方规则、公告与平台说明 |
 | `https://www.yuque.com/simpfun/sfe/startup` | 官方启动变量与 `start.sh` 说明 | 核对镜像内置变量与启动脚本规范 |
+| `https://tpmd.simpdoc.top/` | 第三方镜像文档 | 使用第三方镜像时查阅 |
 
 > 引用或转述简幻欢社区维基内容时，须注明来源「简幻欢社区维基」（CC BY-NC-SA 4.0），重要操作以简幻欢官方控制台实际界面为准。
 
@@ -104,21 +106,23 @@ python scripts/deploy_sftp.py \
   --port <SFTP端口> \
   --user "<SFTP用户名>" \
   --password "<SFTP密码>" \
-  --java 21 \
-  --jar server.jar
+  --java 21
 ```
 
+> 可省略 `--jar` / `--unix-args`：脚本会自动识别 **Forge / NeoForge 1.18+（`@libraries/.../unix_args.txt`）** 以及 **Fabric / Quilt / Paper / Purpur（`server.jar`、`fabric-server-launch.jar` 等）**；需要指定时再传入 `--jar` 或 `--unix-args`。
+
 脚本会自动完成以下工作：
-1. **瘦身打包**：自动排除 Windows 运行环境（`运行环境`、`jre`、`jdk`）与 `.bat` 文件，打包成临时 `.zip`（不修改用户原目录，不嵌套多余外层文件夹）。
-2. **SFTP 上传并校验体积**：大窗口高吞吐上传至服务器根目录，并比对远端字节数确保完整。
-3. **自动生成 LF 换行的 `start.sh`（权限 `755`）**：
+1. **自动识别启动方式**：检测 Forge/NeoForge 1.18+ `unix_args.txt` 或常见服务端启动 `.jar`（自动避开 `minecraft-server.jar`）。
+2. **瘦身打包**：自动排除 Windows 运行环境（`运行环境`、`jre`、`jdk`）与 `.bat` 文件，打包成临时 `.zip`（不修改用户原目录，不嵌套多余外层文件夹）。
+3. **SFTP 上传并校验体积**：大窗口高吞吐上传至服务器根目录，并比对远端字节数确保完整。
+4. **自动生成 LF 换行的 `start.sh`（权限 `755`）**：
    - 保留简幻欢原版 `openjdk*` 与 `maxmem=$((SERVER_MEMORY - 1000))` 变量；
    - 首次启动自动检测 `.zip` → 优先用 `unzip`（无 `unzip` 则自动回退 JDK 自带 `jar xf`）解压 → 解压成功后立即 `rm -f` 删除压缩包省硬盘；
    - 自动将容器环境变量 `SERVER_PORT` 同步写入 `server.properties` 的 `server-port=`；
-   - 使用指定 Java 版本、`-Xmx${maxmem}M` 与 G1GC 参数启动目标服务端 `.jar`。
+   - 使用指定 Java 版本、`-Xmx${maxmem}M` 与 G1GC 参数启动服务端。
 
 > **特殊情况处理**：
-> - 若服务端为 Forge / NeoForge 1.18+（使用 `@libraries/.../unix_args.txt` 而非 `-jar`），或带有 `variables.txt`（ServerPackCreator 打包），请按服务端内原始 `.sh` 调整 `start.sh` 末行启动命令。
+> - 若整合包由 ServerPackCreator（SPC）打包并自带 `variables.txt` 且包含特殊启动逻辑，请结合 `variables.txt` 核对 JVM 参数。
 > - 务必确保 `eula.txt` 中为 `eula=true`。
 
 ---

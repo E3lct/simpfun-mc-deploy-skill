@@ -62,7 +62,9 @@ simpfun-mc-deploy-skill/
 | `https://legacy.simpdoc.top/llms.mdx/docs/**.md` | 单页 Markdown 文档（按索引精准读取） |
 | `https://legacy.simpdoc.top/llms.mdx/docs/***/llms-full.txt` | 特定目录内容合集 |
 | `https://legacy.simpdoc.top/llms-full.txt` | 全站内容合集 |
+| `https://www.yuque.com/simpfun/sfe/main` | 简幻欢官方文档总目录（语雀） |
 | `https://www.yuque.com/simpfun/sfe/startup` | 简幻欢官方 `start.sh` 启动变量说明 |
+| `https://tpmd.simpdoc.top/` | 简幻欢第三方镜像文档 |
 
 ---
 
