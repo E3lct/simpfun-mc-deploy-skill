@@ -5,9 +5,9 @@
 
 ---
 
-## 给朋友怎么用（一句话发给 AI）
+## 快速开始（使用方法）
 
-直接把下面这段话发给支持联网和终端命令的 AI Agent：
+将下面这段话直接发送给支持联网与终端执行的 AI Agent，即可按流程引导完成开服：
 
 ```text
 请先阅读这个 GitHub 仓库的 SKILL.md：https://github.com/E3lct/simpfun-mc-deploy-skill
