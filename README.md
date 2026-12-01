@@ -45,8 +45,10 @@
 simpfun-mc-deploy-skill/
 ├── SKILL.md                  # 给 AI Agent 阅读的标准流程与决策规范
 ├── README.md                 # 人类可读说明与图文步骤
+├── LICENSE                   # MIT 开源协议
 ├── scripts/
-│   └── deploy_sftp.py        # 通用瘦身打包 + SFTP 上传 + 自动生成 start.sh 脚本
+│   ├── deploy_sftp.py        # 通用瘦身打包 + SFTP 上传 + 自动生成 start.sh 脚本
+│   └── fetch_logs.py         # SFTP 自动拉取日志、崩溃报告与配置用于开机排错
 └── assets/                   # 简幻欢 v4 新建实例分步截图
 ```
 

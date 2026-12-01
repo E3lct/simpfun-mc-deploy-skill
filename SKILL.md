@@ -125,15 +125,35 @@ python scripts/deploy_sftp.py \
 
 ## 阶段五：开机验证、排错与收尾提醒
 
-部署完成后，引导用户：
-1. 回到简幻欢控制台点击 **启动**。
-2. 等待自动解压 + 首次世界生成（大型整合包可能需要 1–5 分钟，控制台出现 `Done` 或模组初始化完成即可连接）。
-3. 如果启动报错或连不上，让用户粘贴控制台最后 50 行日志，重点排查：
-   - Java 版本不匹配（如 1.21.1 误用 Java 17）；
-   - 启动 jar 选错（如启动了 `minecraft-server.jar` 而非 `server.jar` / `fabric-server-launch.jar`）；
-   - `server.properties` 的 `server-port` 与面板分配端口不一致；
-   - 内存不足（OOM）或单核过载持续掉 TPS。
-4. **收尾 3 条提醒**：
-   - **安全**：部署正常后，立即在简幻欢面板重置 SFTP 密码；
-   - **关服**：每次关服务必在控制台输入 `stop`，切勿直接强杀进程，避免坏档；
-   - **计费保活**：简幻欢按天扣费，当日不开服不扣积分；连续 7 天未启动自动销毁（留 60 天备份）。
+> **顺序原则**：**先完成开机验证、排错并确认玩家能正常进服，最后一步再让用户重置 SFTP 密码**。这样可以避免开服期需要远程拉日志/改脚本时密码已失效；密码重置后（日常运行期）若再报错，优先走免密排错（用户贴控制台日志）。
+
+### 1. 开机与验证
+1. 引导用户回到简幻欢控制台点击 **启动**。
+2. 等待自动解压 + 首次世界生成（大型整合包可能需要 1–5 分钟，控制台出现 `Done` 或模组加载完毕即可尝试进服）。
+
+### 2. 双轨排错方式
+- **方式 A（部署期、尚未重置 SFTP 密码）**：直接运行 `scripts/fetch_logs.py` 自动拉取远端 `start.sh`、`server.properties`、`eula.txt`、`logs/latest.log` 末尾及最新 `crash-reports/`，无需用户手动翻日志：
+  ```bash
+  python scripts/fetch_logs.py \
+    --host "<SFTP主机>" --port <SFTP端口> \
+    --user "<SFTP用户名>" --password "<SFTP密码>" --tail 120
+  ```
+- **方式 B（已重置密码 / 用户未提供 SFTP）**：让用户直接复制控制台最后 50–100 行报错，或在面板文件管理中打开 `logs/latest.log` / `crash-reports/` 粘贴关键报错。
+
+### 3. 常见报错对照与修复
+
+| 报错特征 / 现象 | 常见原因 | 修复动作 |
+|---|---|---|
+| `\r: command not found` / `bad interpreter` | `start.sh` 使用了 Windows CRLF 换行 | 转为 Unix LF 换行重新上传并 `chmod 755` |
+| `UnsupportedClassVersionError` / `class file version 65.0` | Java 版本不匹配（如 MC 1.21.1 误用 Java 17） | `start.sh` 改用对应 `${openjdk21}`（或 17/8） |
+| `no main manifest attribute` / 找不到模组启动 | 启动了 `minecraft-server.jar` 而非加载器 jar | 改为 `server.jar` / `fabric-server-launch.jar`，或 Forge/NeoForge 改用 `@libraries/.../unix_args.txt` |
+| `You need to agree to the EULA` | `eula.txt` 为 `false` 或缺失 | 写入 `eula=true` |
+| `Failed to bind to port` / 进服提示连接超时 | `server.properties` 端口与面板分配端口不一致 | 核对控制台分配端口，手动写入 `server-port=` |
+| 进服提示 `Incompatible` / `Mod mismatch` | 客户端与服务端版本或分支不一致 | 核对双方整合包版本号与变体分支，统一版本 |
+| `OutOfMemoryError` / 容器被 OOM Kill | `-Xmx` 设置过大超实例上限，或实例内存不足 | 确保 `-Xmx` ≤ `实例内存 - 1G`，仍不足则升级实例内存 |
+| 首次开机出现 1 次 `Can't keep up!` | 首次建世界 / 注册大量实体配置的正常现象 | 观察 1 分钟；仅在**持续刷屏**掉 TPS 时考虑升 CPU 级别或调低 `simulation-distance` |
+
+### 4. 确认可正常进服后的收尾提醒（3 条）
+1. **安全（此时再改密码）**：确认服务器启动且玩家成功进服后，立即前往简幻欢面板 **重置 SFTP 密码**。
+2. **关服规范**：每次关服务必在控制台输入 `stop`，切勿直接强杀进程，避免坏档。
+3. **计费保活**：简幻欢按天扣费，当日不开服不扣积分；连续 7 天未启动自动销毁（保留 60 天备份）。
